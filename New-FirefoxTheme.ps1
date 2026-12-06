@@ -138,8 +138,14 @@ function Resolve-Colors {
   # to make the background colors
   $lightnessOffsetByColorVar = @{
     # L* values are out of 100
-    "FrameBackgroundColor" = 3;
-    "ToolbarBackgroundColor" = 15;
+    "FrameBackgroundColor" = @{
+      dark = 5;
+      light = 1;
+    };
+    "ToolbarBackgroundColor" = @{
+      dark = 15;
+      light = 10;
+    }
   }
 
   $primaryLum = $script:PrimaryColor.GetLuminance()
@@ -154,10 +160,11 @@ function Resolve-Colors {
     }
     Write-Verbose "Resolving $varName"
 
-    $targetLOffset = $lightnessOffsetByColorVar[$varName]
     if ($primaryIsLight) {
+      $targetLOffset = $lightnessOffsetByColorVar[$varName]["dark"]
       $targetL = 0.0 + $targetLOffset
     } else {
+      $targetLOffset = $lightnessOffsetByColorVar[$varName]["light"]
       $targetL = 100.0 - $targetLOffset
     }
     $targetLum = [RgbColor]::LightnessToLuminance($targetL) 
