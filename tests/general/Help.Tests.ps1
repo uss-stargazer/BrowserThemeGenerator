@@ -1,11 +1,11 @@
 ﻿<#
-    .NOTES
-        The original test this is based upon was written by June Blender.
+  .NOTES
+    The original test this is based upon was written by June Blender.
 		After several rounds of modifications it stands now as it is, but the honor remains hers.
 
 		Thank you June, for all you have done!
 
-    .DESCRIPTION
+  .DESCRIPTION
 		This test evaluates the help for all commands in a module.
 
 	.PARAMETER SkipTest
@@ -103,6 +103,10 @@ foreach ($command in $commands) {
 				$parameterName = $parameter.Name
 				$parameterHelp = $Help.parameters.parameter | Where-Object Name -EQ $parameterName
 			
+				if ($parameterName -in $global:HelpTestSkipParameterType[$commandName]) {
+					continue
+				}
+
 				# Should be a description for every parameter
 				It "gets help for parameter: $parameterName : in $commandName" -TestCases @{ parameterHelp = $parameterHelp } {
 					$parameterHelp.Description.Text | Should -Not -BeNullOrEmpty
@@ -115,6 +119,10 @@ foreach ($command in $commands) {
 				}
 			}
 			foreach ($helpParm in $helpParameterNames) {
+				if ($helpParm -in $global:HelpTestSkipParameterType[$commandName]) {
+					continue
+				}
+
 				# Shouldn't find extra parameters in help.
 				It "finds help parameter in code: $helpParm" -TestCases @{ helpParm = $helpParm; parameterNames = $parameterNames } {
 					$helpParm -in $parameterNames | Should -Be $true

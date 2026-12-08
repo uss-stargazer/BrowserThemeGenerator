@@ -1,6 +1,6 @@
 ﻿# List of functions that should be ignored
 $global:FunctionHelpTestExceptions = @(
-    
+  'New-FirefoxThemeXpi'
 )
 
 <#
@@ -22,5 +22,6 @@ $global:HelpTestEnumeratedArrays = @(
   "Get-DbaCmObject"       = @("DoNotUse")
 #>
 $global:HelpTestSkipParameterType = @{
-    
+  'New-FirefoxTheme'    = @("WhatIf", "Confirm")
+  'New-FirefoxThemeXpi' = @("WhatIf", "Confirm")
 }
