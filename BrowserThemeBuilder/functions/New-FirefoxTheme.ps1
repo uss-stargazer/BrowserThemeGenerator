@@ -37,6 +37,9 @@
   .PARAMETER OutFile
     Path to write the theme package XPI to.
   
+  .PARAMETER NoPreview
+    Do not print theme preview and automatically continue.
+  
   .OUTPUTS
     System.IO.FileInfo. Returns the generated XPI file object.
 
@@ -58,7 +61,8 @@
     [byte[]]$FrameBackgroundRgb,
     [ValidateCount(3, 3)]
     [byte[]]$ToolbarBackgroundRgb,
-    [string]$OutFile
+    [string]$OutFile,
+    [switch]$NoPreview
   )
 
   $PSNativeCommandUseErrorActionPreference = $true
@@ -89,6 +93,10 @@
     $toolbarBackgroundColor,
     { param($msg) Write-Debug $msg }
   )
+
+  if (-not $NoPreview -and -not (Test-ColorPalette $palette)) {
+    throw "Aborted"
+  }
 
   if ($PSCmdlet.ShouldProcess($OutFile, 'Generate XPI package archive')) {
     $options = @{

@@ -1,6 +1,7 @@
 ﻿# List of functions that should be ignored
 $global:FunctionHelpTestExceptions = @(
-  'New-FirefoxThemeXpi'
+  'New-FirefoxThemeXpi',
+  'Test-ColorPalette',
 )
 
 <#

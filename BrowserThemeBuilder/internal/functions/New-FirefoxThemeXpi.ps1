@@ -54,7 +54,7 @@
       $ogPref = $ProgressPreference
       $ProgressPreference = 'SilentlyContinue'
       try {
-        Write-Verbose "Compressing archive '$out.zip'..."
+        Write-Verbose "Compressing archive '$tempDir/out.zip'..."
         Compress-Archive "$tempDir/*" -DestinationPath "$tempDir/out.zip"
         Move-Item "$tempDir/out.zip" $OutFile
       } finally {
