@@ -23,8 +23,8 @@ function Write-RGB {
       https://communary.net/
   #>
   [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
-    'PSAvoidUsingWriteHost', $null,
-    Justification="Cli feature that needs to write to console."
+    'PSAvoidUsingWriteHost', '',
+    Justification = "Cli feature that needs to write to console."
   )]
   [CmdletBinding()]
   param (

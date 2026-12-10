@@ -1,9 +1,26 @@
-﻿function Test-ColorPalette {
+﻿function Test-BrowserPalette {
+  <#
+  .DESCRIPTION
+    Displays console preview of the browser color palette and prompts the user
+    for whether they are satisfied.
+
+  .PARAMETER Palette
+    The browser color palette to test.
+
+  .EXAMPLE
+    PS C:\> Test-BrowserPalette (New-BrowserPalette -PrimaryRgb 231, 208, 74)
+    Test Pikachu theme palette.
+  #>
   [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
-    'PSAvoidUsingWriteHost', $null,
-    Justification="Cli feature that needs to write to console."
+    'PSAvoidUsingWriteHost', '',
+    Justification = "Cli feature that needs to write to console."
   )]
-  param ([BrowserThemeBuilder.ColorPalette]$Palette)
+  [CmdletBinding()]
+  [OutputType([bool])]
+  param (
+    [Parameter(Mandatory)]
+    [BrowserThemeBuilder.ColorPalette]$Palette
+  )
 
   $TAB = " tab {0:D} "
   $TAB_WIDTH = $TAB.Length - 4
