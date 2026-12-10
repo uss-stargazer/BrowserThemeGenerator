@@ -1,32 +1,32 @@
 ﻿using System;
 using System.Diagnostics;
 
-namespace BrowserThemeBuilder
+namespace BrowserTheme
 {
-  public class RgbColor
+  public class Rgb
   {
-    public byte R;
-    public byte G;
-    public byte B;
+    public byte Red;
+    public byte Green;
+    public byte Blue;
 
-    public RgbColor(byte r, byte g, byte b)
+    public Rgb(byte r, byte g, byte b)
     {
-      R = r;
-      G = g;
-      B = b;
+      Red = r;
+      Green = g;
+      Blue = b;
     }
 
-    public static RgbColor FromChannels(byte[] channels)
+    public static Rgb FromChannels(byte[] channels)
     {
       if (channels.Length != 3)
         throw new ArgumentException("expected exactly 3 channels", "channels");
 
-      return new RgbColor(channels[0], channels[1], channels[2]);
+      return new Rgb(channels[0], channels[1], channels[2]);
     }
 
     public override string ToString()
     {
-      return string.Format("rgba({0:D}, {1:D}, {2:D}, 1)", R, G, B);
+      return string.Format("rgba({0:D}, {1:D}, {2:D}, 1)", Red, Green, Blue);
     }
 
     // From 0-255 sRGB channel to 0-1 linear RGB channel
@@ -50,9 +50,9 @@ namespace BrowserThemeBuilder
     // Computes WCAG relative luminance; returns double 0-1
     public double GetLuminance()
     {
-      return 0.2126d * LinearizeRgbChannel(R) +
-        0.7152d * LinearizeRgbChannel(G) +
-        0.0722d * LinearizeRgbChannel(B);
+      return 0.2126d * LinearizeRgbChannel(Red) +
+        0.7152d * LinearizeRgbChannel(Green) +
+        0.0722d * LinearizeRgbChannel(Blue);
     }
 
 
@@ -79,9 +79,9 @@ namespace BrowserThemeBuilder
       return LuminanceToLightness(GetLuminance()) > 50d;
     }
 
-    public RgbColor ScaleLuminance(double scale)
+    public Rgb ScaleLuminance(double scale)
     {
-      byte[] channels = { R, G, B };
+      byte[] channels = { Red, Green, Blue };
       for (int i = 0; i < channels.Length; i++)
       {
         double l = LinearizeRgbChannel(channels[i]);
@@ -92,11 +92,11 @@ namespace BrowserThemeBuilder
     }
   }
 
-  public class ColorPalette
+  public class Palette
   {
-    public RgbColor Primary;
-    public RgbColor FrameBackground;
-    public RgbColor ToolbarBackground;
+    public Rgb Primary;
+    public Rgb FrameBackground;
+    public Rgb ToolbarBackground;
 
 
     // Target lightnesses for default values; out of 100. NOTE: Can be modified to taste.
@@ -106,10 +106,10 @@ namespace BrowserThemeBuilder
     private const double LIGHT_FRAME_BACKGROUND_LIGHTNESS = 99;
     private const double LIGHT_TOOLBAR_BACKGROUND_LIGHTNESS = 90;
 
-    private RgbColor ResolveColor(double targetLightness, Action<string> writeDebug = null)
+    private Rgb ResolveColor(double targetLightness, Action<string> writeDebug = null)
     {
       double primaryLum = Primary.GetLuminance();
-      double targetLum = RgbColor.LightnessToLuminance(targetLightness);
+      double targetLum = Rgb.LightnessToLuminance(targetLightness);
 
       double scale = targetLum / primaryLum;
       if (writeDebug != null)
@@ -121,10 +121,10 @@ namespace BrowserThemeBuilder
       return Primary.ScaleLuminance(scale);
     }
 
-    public ColorPalette(
-      RgbColor primary,
-      RgbColor frameBackground = null,
-      RgbColor toolbarBackground = null,
+    public Palette(
+      Rgb primary,
+      Rgb frameBackground = null,
+      Rgb toolbarBackground = null,
       Action<string> writeDebug = null
     )
     {

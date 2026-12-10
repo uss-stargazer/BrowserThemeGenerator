@@ -27,7 +27,7 @@
     Justification = 'Creates a PS object and does not modify system state'
   )]
   [CmdletBinding()]
-  [OutputType([BrowserThemeBuilder.ColorPalette])]
+  [OutputType([BrowserTheme.Palette])]
   param (
     [ValidateCount(3, 3)]
     [byte[]]$PrimaryRgb,
@@ -43,15 +43,15 @@
   }
 
   if ($PrimaryRgb) {
-    $primaryColor = [BrowserThemeBuilder.RgbColor]::FromChannels($PrimaryRgb)
+    $primaryColor = [BrowserTheme.Rgb]::FromChannels($PrimaryRgb)
   }
   if ($FrameBackgroundRgb) {
-    $frameBackgroundColor = [BrowserThemeBuilder.RgbColor]::FromChannels($FrameBackgroundRgb)
+    $frameBackgroundColor = [BrowserTheme.Rgb]::FromChannels($FrameBackgroundRgb)
   }
   if ($ToolbarBackgroundRgb) {
-    $toolbarBackgroundColor = [BrowserThemeBuilder.RgbColor]::FromChannels($ToolbarBackgroundRgb)
+    $toolbarBackgroundColor = [BrowserTheme.Rgb]::FromChannels($ToolbarBackgroundRgb)
   }
-  return [BrowserThemeBuilder.ColorPalette]::New(
+  return [BrowserTheme.Palette]::New(
     $primaryColor,
     $frameBackgroundColor,
     $toolbarBackgroundColor,

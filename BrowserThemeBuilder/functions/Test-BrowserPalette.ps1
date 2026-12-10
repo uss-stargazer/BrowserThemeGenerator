@@ -19,7 +19,7 @@
   [OutputType([bool])]
   param (
     [Parameter(Mandatory)]
-    [BrowserThemeBuilder.ColorPalette]$Palette
+    [BrowserTheme.Palette]$Palette
   )
 
   $TAB = " tab {0:D} "

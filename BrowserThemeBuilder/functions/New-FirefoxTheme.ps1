@@ -8,7 +8,7 @@
     Creates .xpi archive containing a manifest.json and an optional image. The
     manifest.json is compiled using the parameters provided. While the manifest
     has many color options, this script abstracts them by accepting a
-    [BrowserThemeBulder.ColorPalette] object.
+    [BrowserTheme.Palette] object.
 
   .PARAMETER Name
     Name of the Firefox theme.
@@ -42,7 +42,7 @@
     [string]$Name,
     [string]$Description,
     [Parameter(Mandatory)]
-    [BrowserThemeBuilder.ColorPalette]$Palette,
+    [BrowserTheme.Palette]$Palette,
     [string]$ImagePath,
     [string]$OutFile,
     [switch]$NoPreview

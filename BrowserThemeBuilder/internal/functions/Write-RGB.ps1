@@ -34,11 +34,11 @@ function Write-RGB {
         
     # The foreground color of the text. Defaults to white.
     [Parameter(Position = 1)]
-    [BrowserThemeBuilder.RgbColor] $ForegroundColor = [BrowserThemeBuilder.RgbColor]::new(255, 255, 255),
+    [BrowserTheme.Rgb] $ForegroundColor = [BrowserTheme.Rgb]::new(255, 255, 255),
         
     # The background color of the text. Defaults to PowerShell Blue.
     [Parameter(Position = 2)]
-    [BrowserThemeBuilder.RgbColor] $BackgroundColor = [BrowserThemeBuilder.RgbColor]::new(1, 36, 86),
+    [BrowserTheme.Rgb] $BackgroundColor = [BrowserTheme.Rgb]::new(1, 36, 86),
         
     # No newline after the text.
     [Parameter()]
