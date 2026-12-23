@@ -3,7 +3,8 @@
   .DESCRIPTION
     Create a browser theme color palette. If some of the colors aren't supplied they
     are resolved to defaults based on the first color in this list that is supplied:
-    PrimaryRgb, FrameBackgroundRgb, ToolbarBackgroundRgb.
+    PrimaryRgb, FrameBackgroundRgb, ToolbarBackgroundRgb. If no colors are supplied,
+    PrimaryRgb defaults to black (rgba(0, 0, 0, 1)).
 
   .PARAMETER PrimaryRgb
     The primary theme color, which is used for text, foreground elemnts, icons, etc.
@@ -20,7 +21,16 @@
 
   .EXAMPLE
     PS C:\> New-BrowserPalette -PrimaryRgb 231, 208, 74
-    Creates a Pikachu-style theme palette based on text color.
+    Creates a Pikachu-style theme palette based on text color. Demonstrates color inference.
+
+    PS C:\> New-BrowserPalette -FrameBackgroundRgb 13, 11, 1
+    Creates the same Pikachu theme palette, but given the frame background color. Demonstrates color inference.
+
+    PS C:\> New-BrowserPalette -FrameBackgroundRgb 43, 37, 6
+    Creates the same Pikachu theme palette, but given the toolbar color. Demonstrates color inference.
+
+    PS C:\> New-BrowserPalette -PrimaryRgb 231, 208, 74 -FrameBackgroundRgb 13, 11, 1 -ToolbarBackgroundRgb 43, 37, 6
+    Creates a Pikachu-style theme palette without any color inference.
   #>
   [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
     'PSUseShouldProcessForStateChangingFunctions', '',
@@ -40,6 +50,11 @@
   if (-not $PSBoundParameters.ContainsKey('ErrorAction')) {
     $ErrorActionPreference = 'Stop'
     $PSNativeCommandUseErrorActionPreference = $true
+  }
+
+  # If no colors supplied, PrimaryRgb is black
+  if (-not ($null -ne @($PrimaryRgb, $FrameBackgroundRgb, $ToolbarBackgroundRgb))) {
+    $PrimaryRgb = 0, 0, 0
   }
 
   if ($PrimaryRgb) {

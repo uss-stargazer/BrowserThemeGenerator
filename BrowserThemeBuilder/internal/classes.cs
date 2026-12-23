@@ -92,19 +92,22 @@ namespace BrowserTheme
     }
   }
 
+  // Object containing data required to infer a palette color.
+  // Target lightness for default values; out of 100.
+  private class PaletteInferer
+  {
+
+    public double DarkFrameBackgroundLightness = 3;
+    public double DarkToolbarBackgroundLightness = 15;
+    public double LightFrameBackgroundLightness = 99;
+    public double LightToolbarBackgroundLightness = 90;
+  }
+
   public class Palette
   {
     public Rgb Primary;
     public Rgb FrameBackground;
     public Rgb ToolbarBackground;
-
-
-    // Target lightnesses for default values; out of 100. NOTE: Can be modified to taste.
-
-    private const double DARK_FRAME_BACKGROUND_LIGHTNESS = 3;
-    private const double DARK_TOOLBAR_BACKGROUND_LIGHTNESS = 15;
-    private const double LIGHT_FRAME_BACKGROUND_LIGHTNESS = 99;
-    private const double LIGHT_TOOLBAR_BACKGROUND_LIGHTNESS = 90;
 
     private Rgb ResolveColor(double targetLightness, Action<string> writeDebug = null)
     {
@@ -121,14 +124,30 @@ namespace BrowserTheme
       return Primary.ScaleLuminance(scale);
     }
 
-    public Palette(
-      Rgb primary,
-      Rgb frameBackground = null,
-      Rgb toolbarBackground = null,
+    public void Resolve(
+
       Action<string> writeDebug = null
     )
     {
-      Primary = primary;
+
+    }
+
+
+    public Palette(
+      Rgb primary = null,
+      Rgb frameBackground = null,
+      Rgb toolbarBackground = null
+    )
+    {
+      if (primary == null && frameBackground == null && toolbarBackground == null)
+        throw ArgumentException("At least one color must be supplied for palette to be resolved");
+
+      if (toolbarBackground != null)
+      {
+        if (toolbarBackground == null)
+          reolsve
+      }
+
       bool primaryIsLight = Primary.IsLight();
       if (writeDebug != null) writeDebug.Invoke(string.Concat("primary is light: ", primaryIsLight));
 
@@ -150,6 +169,7 @@ namespace BrowserTheme
         Console.WriteLine(string.Concat("Resolved toolbar background: ", toolbarBackground));
       }
 
+      Primary = primary;
       FrameBackground = frameBackground;
       ToolbarBackground = toolbarBackground;
     }
